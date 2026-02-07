@@ -26,11 +26,23 @@
 
 
 
+import { useState } from "react";
+import OAuthConnect from "./components/OAuthConnect";
+
 function App() {
+  const [token, setToken] = useState(
+    localStorage.getItem("tiktok_token")
+  );
+
   return (
     <div style={{ padding: "20px", fontFamily: "Arial" }}>
       <h2>TikTok Ads Creative Flow</h2>
-      <p>Project setup successful ✅</p>
+
+      {!token ? (
+        <OAuthConnect onSuccess={setToken} />
+      ) : (
+        <p>✅ TikTok Ads account connected</p>
+      )}
     </div>
   );
 }
