@@ -25,9 +25,9 @@
 // export default App;
 
 
-
 import { useState } from "react";
 import OAuthConnect from "./components/OAuthConnect";
+import AdForm from "./components/AdForm";
 
 function App() {
   const [token, setToken] = useState(
@@ -41,10 +41,14 @@ function App() {
       {!token ? (
         <OAuthConnect onSuccess={setToken} />
       ) : (
-        <p>✅ TikTok Ads account connected</p>
+        <>
+          <p>✅ TikTok Ads account connected</p>
+          <AdForm />
+        </>
       )}
     </div>
   );
 }
 
 export default App;
+
