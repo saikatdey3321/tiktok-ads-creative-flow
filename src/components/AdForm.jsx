@@ -88,9 +88,10 @@
 //   );
 // }
 
-
 import { useState } from "react";
 import { validateMusicId } from "../api/mockTikTokApi";
+import { submitAd } from "../api/mockTikTokApi";
+import ErrorBanner from "./ErrorBanner";
 
 export default function AdForm() {
   const [campaignName, setCampaignName] = useState("");
@@ -103,6 +104,7 @@ export default function AdForm() {
 
   const [errors, setErrors] = useState({});
   const [systemError, setSystemError] = useState("");
+  const [globalError, setGlobalError] = useState("");
 
   const validateForm = async () => {
     const newErrors = {};
@@ -132,8 +134,7 @@ export default function AdForm() {
     }
 
     if (musicOption === "none" && objective === "Conversions") {
-      newErrors.musicOption =
-        "Music is required when objective is Conversions";
+      newErrors.musicOption = "Music is required when objective is Conversions";
     }
 
     if (musicOption === "existing" || musicOption === "custom") {
@@ -156,7 +157,13 @@ export default function AdForm() {
     const isValid = await validateForm();
     if (!isValid) return;
 
-    alert("🎉 Ad data validated successfully (ready to submit)");
+    try {
+      await submitAd(localStorage.getItem("tiktok_token"), { campaignName });
+
+      alert("🎉 Ad submitted successfully!");
+    } catch (err) {
+      setGlobalError(err);
+    }
   };
 
   const generateCustomMusicId = () => {
@@ -167,6 +174,7 @@ export default function AdForm() {
   return (
     <div style={{ marginTop: "20px" }}>
       <h3>Create Ad</h3>
+      <ErrorBanner message={globalError} />
 
       {/* Campaign */}
       <input
@@ -174,7 +182,9 @@ export default function AdForm() {
         value={campaignName}
         onChange={(e) => setCampaignName(e.target.value)}
       />
-      {errors.campaignName && <p style={{ color: "red" }}>{errors.campaignName}</p>}
+      {errors.campaignName && (
+        <p style={{ color: "red" }}>{errors.campaignName}</p>
+      )}
 
       {/* Objective */}
       <select value={objective} onChange={(e) => setObjective(e.target.value)}>

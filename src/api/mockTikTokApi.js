@@ -41,3 +41,19 @@ export const validateMusicId = (musicId) => {
     }, 800);
   });
 };
+
+
+
+export const submitAd = (token, adData) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (!token) {
+        reject("OAuth token expired or missing");
+      } else if (adData.forceGeoError) {
+        reject("This API is not available in your region (403)");
+      } else {
+        resolve({ success: true });
+      }
+    }, 1000);
+  });
+};
