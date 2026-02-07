@@ -1,4 +1,4 @@
-# Getting Started with Create React App
+<!-- # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
@@ -67,4 +67,33 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 
 ### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify) -->
+
+
+
+# TikTok Ads Creative Flow (Frontend Assignment)
+
+This project simulates a TikTok Ads creative setup flow.
+
+## Tech Stack
+- React
+- JavaScript
+
+## Features
+- Mocked TikTok OAuth login
+- Ad creation form with validations
+- Conditional music selection logic
+- Mock API error handling
+- Global error banner for system issues
+
+## API Assumptions
+Due to geo and permission restrictions, all TikTok Ads APIs are mocked.
+
+## How to Run
+npm install  
+npm start  
+
+## Improvements
+- Real OAuth integration
+- Backend token handling
+- Real file upload
